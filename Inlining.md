@@ -84,7 +84,7 @@ So inlining is restricted to a few fairly common places:
 "The left-most component" means that the call can be part of a larger expression, as long as it's the first thing to be executed as part of that expression. So eg:
 
  1. `var x = foo(p);`
- 1. `var x.= foo(p) + 1;`
+ 1. `var x = foo(p) + 1;`
  1. `var x = !(foo(p) > 42);`
  1. `var x = foo(p) > 42 ? bar() : baz();`
 
