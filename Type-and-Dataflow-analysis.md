@@ -6,9 +6,24 @@ These optimizations are controlled by the options `trustDeclaredTypes`, `propaga
 
 [propagateTypes](#propagate-types) if this option is set, then the compiler will perform data flow analysis on the types. Without this, local variables won't get type information.
 
-[sizeBasedPRE](size-based-pre) if this option is set, then the compiler will perform data flow analysis to find values that are used repeatedly within a function, and put the value into a local variable to save code size.
+[sizeBasedPRE](#size-based-pre) if this option is set, then the compiler will perform data flow analysis to find values that are used repeatedly within a function, and put the value into a local variable to save code size.
 
-### trustDeclaredTypes
+### Trust Declared Types
+
+Given:
+
+```
+function foo(x as Number) as Number {
+  return x * 2;
+}
+
+function bar() as Number {
+  return foo(1) + 3 + 2;
+}
+```
+
+If the option is enabled, then the compiler knows that foo returns a number, and can re-order `bar`'s return expression to `foo(1) + 5`. When its disabled, foo might return a string, so it can't optimize the result (if `foo` returned "foo", the result would be "foo32", rather than "foo5" in this case).
+
 ### Propagate Types
 Given:
 
@@ -38,7 +53,7 @@ but each of those zero's takes 5 bytes to produce, while each `x` only takes 2. 
 
 And this is where `sizeBasedPRE` comes in.
 
-### sizeBasedPRE
+### Size Based PRE
 
 Regardless of how the code was originally written, when this option is enabled the compiler will take
 
