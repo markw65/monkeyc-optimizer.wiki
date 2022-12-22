@@ -2,11 +2,11 @@ The optimizer can perform type and dataflow analysis.
 
 These optimizations are controlled by the options `trustDeclaredTypes`, `propagateTypes` and `sizeBasedPRE`.
 
-[trustDeclaredTypes](#trust-declared-types) if this option is set, then any declared types will be used to augment the analysis. This can enable more precise optimizations - but can produce incorrect results if your type declarations are inaccurate.
+- [trustDeclaredTypes](#trust-declared-types) - If this option is set, then any declared types will be used to augment the analysis. This can enable more precise optimizations - but can produce incorrect results if your type declarations are inaccurate.
 
-[propagateTypes](#propagate-types) if this option is set, then the compiler will perform data flow analysis on the types. Without this, local variables won't get type information.
+- [propagateTypes](#propagate-types) - If this option is set, then the compiler will perform data flow analysis on the types. Without this, local variables won't get type information.
 
-[sizeBasedPRE](#size-based-pre) if this option is set, then the compiler will perform data flow analysis to find values that are used repeatedly within a function, and put the value into a local variable to save code size.
+- [sizeBasedPRE](#size-based-pre) - If this option is set, then the compiler will perform data flow analysis to find values that are used repeatedly within a function, and put the value into a local variable to save code size.
 
 ### Trust Declared Types
 
