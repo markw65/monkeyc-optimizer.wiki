@@ -1,6 +1,6 @@
 Garmin introduced a new compiler, "Compiler2" in version 4.1.6. This compiler has a better type checker, and better optimizations (enabled at -O2).
 
-But it also introduced changes to the lookup rules for imported names. And just to complicate matters, even with Compiler2, the old rules apply at -O0, while the new rules apply at -O1 and -O2.
+But it also introduced changes to the lookup rules for imported names. And just to complicate matters, even with Compiler2, the old rules apply at -O0, while the new rules apply at -O1 and -O2. [ Update: as of 4.2.0 beta 2, it looks like the new rules are used regardless of optimization level ]
 
 Under the old rules, when you import a module via `import`, the name of the module and types the module declares become available to the type checker, but only the module name becomes available to code.
 
