@@ -8,6 +8,8 @@ Current optimizations include
  - [Dead code elimination](#dead-code-elimination)
  - [Common code sharing](#common-code-sharing)
  - [Remove Argc](#remove-argc)
+ - [Variable minimization](#variable-minimization)
+ - [Size based PRE](#size-based-pre)
 
 ### Control flow optimizations
 
@@ -32,3 +34,29 @@ Every function begins with an `argc` bytecode which indicates how many arguments
 Since both Garmin's type checker, and `@markw65/prettier-extension-monkeyc` will tell you if you're calling a function with the wrong number of arguments, this bytecode isn't strictly needed at runtime, so it can be dropped, saving two bytes per function.
 
 Since this could change the behavior of a program, it's controlled by an option, and is disabled by default.
+
+### Variable minimization
+
+This is essentially the same optimization as the source-to-source optimizer's [[Minimize Locals|Local-variable-elimination#minimize-locals]], but has more opportunities.
+
+For example, any time you declare a catch variable (ie the `ex` in `try {...} catch (ex) {...}`) Garmin's compiler will allocate a new stack slot for that variable, and there is no way to avoid that at the source level. In the byte code, such variables can be combined, reducing the stack space used by a function.
+
+### Size based PRE
+
+Again, similar to the source to source optimizer's [[Size based PRE|Type-and-Dataflow-analysis#size-based-pre]] pass, but with more opportunities.
+
+For example, in the post build optimizer the names of functions can be pulled out, so that:
+```
+  foo(a);
+  foo(b);
+  foo(c);
+```
+can be effectively re-written as
+```
+  // Pseudo code only. This can't be done in MonkeyC
+  var fooLocal = foo;
+  fooLocal(a);
+  fooLocal(b);
+  fooLocal(c);
+```
+This saves 3 bytes per call, with a 4 byte initial overhead, so is a win as long as foo is called at least three times.
