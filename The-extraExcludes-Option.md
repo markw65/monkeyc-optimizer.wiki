@@ -1,4 +1,4 @@
-If you want to change the exclude annotations when the optimizer is running (eg because the code doesn't fit without it), you can use the `extraExcludes` option.
+If you want to change the exclude annotations when the optimizer is running (eg because the code doesn't fit without it, or just so you can include an indicator in the app while testing), you can use the `extraExcludes` option.
 
 If you have some code that you only want to include when the optimizer is running, for example, you can put this in monkey.jungle:
 ```
