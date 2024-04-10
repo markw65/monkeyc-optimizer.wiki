@@ -73,7 +73,7 @@ You can't insert the inline body before the `var t`, because it modifies g. And 
 ```
 There's literally nowhere to put the inline body that would correctly capture the semantics.
 
-So inlining is restricted to a few fairly common places:
+#### So inlining is restricted to a few fairly common places, or contexts:
 
  - A top level function call
  - The argument to a return statement
