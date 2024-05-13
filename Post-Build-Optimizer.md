@@ -2,6 +2,14 @@ The Post Build Optimizer optimizes the generated .prg or .iq file by analyzing a
 
 This pass is currently considered experimental, and is turned off by default.
 
+### Allow Forbidden Optimizations
+
+Garmin's app store does some basic verification of `.iq` files, and its verifier doesn't like some of the optimizations the post build optimizer does.
+
+To fix this, those optimizations are always disabled when building an `.iq` file.
+
+When building for the simulator, or for a device (for side loading), the "forbidden" optimizations can be enabled by the `allowForbiddenOpts` option. The option is off by default, so that local builds match the final exported build.
+
 Current optimizations include
 
  - [Control flow optimizations](#control-flow-optimizations)
@@ -28,6 +36,8 @@ This pass finds stores to locals whose value is never used, and removes them, an
 This pass finds and removes common code, redirecting one copy to the other.
 
 ### Remove Argc
+
+Note: Binaries produced with this option enabled now trigger validation errors on the App Store, so it is never enabled for "export" builds. For simulator or device builds it can be enabled, but only if the [allowForbiddenOpts](allow-forbidden-optimizations) option is also enabled. 
 
 Every function begins with an `argc` bytecode which indicates how many arguments the method expects to receive. If the function receives the wrong number, it raises a fatal error, and ends the program.
 
