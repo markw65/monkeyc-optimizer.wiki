@@ -65,3 +65,39 @@ and produce
 var tmp=0;
 foo(tmp, tmp, tmp)
 ```
+
+Similarly, it will take multiple uses of a module or class scope variable, and put the value in a local:
+```
+var mGlobal as Number = 0;
+function foo() as Number {
+  System.println(mGlobal);
+  return mGlobal + 1;
+}
+```
+
+```
+var mGlobal as Number = 0;
+function foo() as Number {
+    var pre_mGlobal;
+    pre_mGlobal = mGlobal;
+    System.println(pre_mGlobal);
+    return pre_mGlobal + 1;
+}
+```
+
+### Size Based PRE Skip Literals
+
+In some cases, Garmin's type checker will report an error if a local variable with a known value is used in place of a literal with the known value.
+
+eg
+```
+function foo(x as [Number, Boolean]) as Void {
+  var a = x[0] + 1; // Ok, Garmin's type checker knows that x[0] contains a Number
+  var b = 0;
+  var c = x[b] + 1; // Not Ok, Garmin's type checker thinks that x[b] is either a Number or a Boolean
+}
+```
+
+Unfortunately, sizeBasedPRE can introduce this pattern. This is really a Garmin problem, and one way to deal with it is probably to disable Garmin's type checker on the optimized code. If you're using the post build optimizer, however, it also does sizeBasedPRE for literals, so another workaround is to turn off sizedBasedPRE for literals in the source to source optimizer.
+
+That's the purpose of the `preSkipLiterals` flag.
