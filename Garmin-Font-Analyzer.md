@@ -22,6 +22,7 @@ You can now run the font file analyzer via `npx cft-font-info` if you installed 
 
  - `--chars=<characters>` - The characters to return information about. If omitted, all characters defined by the font are listed.
  - `--char-info-as-array` - Changes the format of the `charInfo` array from an array of objects, to an array of arrays (and adds a `charInfoNames` field describing the elements of each sub-array.
+ - `--flat-fonts[=true]` - Puts the font names in the top level json object. Otherwise, there is a `fonts` object at the top level, with all the fonts under that.
 
 Each remaining argument is treated as a [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)). If the pattern ends in .cft (case insensitive) it will match font files in your `ConnectIQ/Fonts` directory, otherwise it will match devices in the `ConnectIQ/Devices` directory. For each device listed, all the fonts used by that device will be added to the list of fonts to analyze.
 
@@ -46,404 +47,406 @@ The top level entries are `fonts` and `devices`.
 For example, `npx cft-font-info fr235 --chars="01"` would produce the following (formatted via jq)
 ```
 {
-  "FNT_BEBAS_NEUE_20B": {
-    "height": 29,
-    "ascent": 25,
-    "internalLeading": 5,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 11,
-        "glyphAscent": 20,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 11,
-        "glyphAscent": 20,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_BEBAS_NEUE_32B": {
-    "height": 47,
-    "ascent": 40,
-    "internalLeading": 8,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 18,
-        "glyphAscent": 32,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 18,
-        "glyphAscent": 32,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_BEBAS_NEUE_40B": {
-    "height": 59,
-    "ascent": 51,
-    "internalLeading": 11,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 23,
-        "glyphAscent": 40,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 23,
-        "glyphAscent": 40,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_BEBAS_NEUE_72B": {
-    "height": 104,
-    "ascent": 89,
-    "internalLeading": 17,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 40,
-        "glyphAscent": 71,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 40,
-        "glyphAscent": 70,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_NOTO_SANS_CJK_KR_MEDIUM_18": {
-    "height": 18,
-    "ascent": 14,
-    "internalLeading": 4,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 7,
-        "glyphAscent": 9,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 7,
-        "glyphAscent": 9,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_NOTO_SANS_CJK_KR_MEDIUM_21": {
-    "height": 21,
-    "ascent": 16,
-    "internalLeading": 4,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 8,
-        "glyphAscent": 11,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 8,
-        "glyphAscent": 11,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_NOTO_SANS_CJK_KR_REGULAR_26": {
-    "height": 26,
-    "ascent": 20,
-    "internalLeading": 5,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 10,
-        "glyphAscent": 14,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 10,
-        "glyphAscent": 14,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_ROBOTO_12B": {
-    "height": 19,
-    "ascent": 15,
-    "internalLeading": 3,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 8,
-        "glyphAscent": 11,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 8,
-        "glyphAscent": 11,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_ROBOTO_15": {
-    "height": 24,
-    "ascent": 19,
-    "internalLeading": 4,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 9,
-        "glyphAscent": 14,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 9,
-        "glyphAscent": 14,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_ROBOTO_20B": {
-    "height": 32,
-    "ascent": 25,
-    "internalLeading": 5,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 13,
-        "glyphAscent": 19,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 13,
-        "glyphAscent": 19,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_SOURCE_HAN_SANS_CN_BOLD_15": {
-    "height": 14,
-    "ascent": 11,
-    "internalLeading": 3,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 6,
-        "glyphAscent": 8,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 6,
-        "glyphAscent": 8,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_SOURCE_HAN_SANS_CN_BOLD_21": {
-    "height": 22,
-    "ascent": 17,
-    "internalLeading": 6,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 9,
-        "glyphAscent": 11,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 9,
-        "glyphAscent": 11,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_SOURCE_HAN_SANS_CN_BOLD_26": {
-    "height": 26,
-    "ascent": 20,
-    "internalLeading": 6,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 11,
-        "glyphAscent": 14,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 11,
-        "glyphAscent": 14,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_SOURCE_HAN_SANS_JP_BOLD_15": {
-    "height": 14,
-    "ascent": 11,
-    "internalLeading": 3,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 6,
-        "glyphAscent": 8,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 6,
-        "glyphAscent": 8,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_SOURCE_HAN_SANS_JP_BOLD_21": {
-    "height": 22,
-    "ascent": 17,
-    "internalLeading": 6,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 9,
-        "glyphAscent": 11,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 9,
-        "glyphAscent": 11,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_SOURCE_HAN_SANS_JP_BOLD_26": {
-    "height": 26,
-    "ascent": 20,
-    "internalLeading": 6,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 11,
-        "glyphAscent": 14,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 11,
-        "glyphAscent": 14,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_SOURCE_HAN_SANS_TWHK_BOLD_15": {
-    "height": 14,
-    "ascent": 11,
-    "internalLeading": 3,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 6,
-        "glyphAscent": 8,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 6,
-        "glyphAscent": 8,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_SOURCE_HAN_SANS_TWHK_BOLD_21": {
-    "height": 22,
-    "ascent": 17,
-    "internalLeading": 6,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 9,
-        "glyphAscent": 11,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 9,
-        "glyphAscent": 11,
-        "glyphDescent": 0
-      }
-    ]
-  },
-  "FNT_SOURCE_HAN_SANS_TWHK_BOLD_26": {
-    "height": 26,
-    "ascent": 20,
-    "internalLeading": 6,
-    "charInfo": [
-      {
-        "code": 48,
-        "char": "0",
-        "width": 11,
-        "glyphAscent": 14,
-        "glyphDescent": 0
-      },
-      {
-        "code": 49,
-        "char": "1",
-        "width": 11,
-        "glyphAscent": 14,
-        "glyphDescent": 0
-      }
-    ]
+  "fonts": {
+    "FNT_BEBAS_NEUE_20B": {
+      "height": 29,
+      "ascent": 25,
+      "internalLeading": 5,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 11,
+          "glyphAscent": 20,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 11,
+          "glyphAscent": 20,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_BEBAS_NEUE_32B": {
+      "height": 47,
+      "ascent": 40,
+      "internalLeading": 8,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 18,
+          "glyphAscent": 32,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 18,
+          "glyphAscent": 32,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_BEBAS_NEUE_40B": {
+      "height": 59,
+      "ascent": 51,
+      "internalLeading": 11,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 23,
+          "glyphAscent": 40,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 23,
+          "glyphAscent": 40,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_BEBAS_NEUE_72B": {
+      "height": 104,
+      "ascent": 89,
+      "internalLeading": 17,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 40,
+          "glyphAscent": 71,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 40,
+          "glyphAscent": 70,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_NOTO_SANS_CJK_KR_MEDIUM_18": {
+      "height": 18,
+      "ascent": 14,
+      "internalLeading": 4,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 7,
+          "glyphAscent": 9,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 7,
+          "glyphAscent": 9,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_NOTO_SANS_CJK_KR_MEDIUM_21": {
+      "height": 21,
+      "ascent": 16,
+      "internalLeading": 4,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 8,
+          "glyphAscent": 11,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 8,
+          "glyphAscent": 11,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_NOTO_SANS_CJK_KR_REGULAR_26": {
+      "height": 26,
+      "ascent": 20,
+      "internalLeading": 5,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 10,
+          "glyphAscent": 14,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 10,
+          "glyphAscent": 14,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_ROBOTO_12B": {
+      "height": 19,
+      "ascent": 15,
+      "internalLeading": 3,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 8,
+          "glyphAscent": 11,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 8,
+          "glyphAscent": 11,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_ROBOTO_15": {
+      "height": 24,
+      "ascent": 19,
+      "internalLeading": 4,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 9,
+          "glyphAscent": 14,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 9,
+          "glyphAscent": 14,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_ROBOTO_20B": {
+      "height": 32,
+      "ascent": 25,
+      "internalLeading": 5,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 13,
+          "glyphAscent": 19,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 13,
+          "glyphAscent": 19,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_SOURCE_HAN_SANS_CN_BOLD_15": {
+      "height": 14,
+      "ascent": 11,
+      "internalLeading": 3,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 6,
+          "glyphAscent": 8,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 6,
+          "glyphAscent": 8,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_SOURCE_HAN_SANS_CN_BOLD_21": {
+      "height": 22,
+      "ascent": 17,
+      "internalLeading": 6,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 9,
+          "glyphAscent": 11,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 9,
+          "glyphAscent": 11,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_SOURCE_HAN_SANS_CN_BOLD_26": {
+      "height": 26,
+      "ascent": 20,
+      "internalLeading": 6,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 11,
+          "glyphAscent": 14,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 11,
+          "glyphAscent": 14,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_SOURCE_HAN_SANS_JP_BOLD_15": {
+      "height": 14,
+      "ascent": 11,
+      "internalLeading": 3,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 6,
+          "glyphAscent": 8,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 6,
+          "glyphAscent": 8,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_SOURCE_HAN_SANS_JP_BOLD_21": {
+      "height": 22,
+      "ascent": 17,
+      "internalLeading": 6,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 9,
+          "glyphAscent": 11,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 9,
+          "glyphAscent": 11,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_SOURCE_HAN_SANS_JP_BOLD_26": {
+      "height": 26,
+      "ascent": 20,
+      "internalLeading": 6,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 11,
+          "glyphAscent": 14,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 11,
+          "glyphAscent": 14,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_SOURCE_HAN_SANS_TWHK_BOLD_15": {
+      "height": 14,
+      "ascent": 11,
+      "internalLeading": 3,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 6,
+          "glyphAscent": 8,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 6,
+          "glyphAscent": 8,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_SOURCE_HAN_SANS_TWHK_BOLD_21": {
+      "height": 22,
+      "ascent": 17,
+      "internalLeading": 6,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 9,
+          "glyphAscent": 11,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 9,
+          "glyphAscent": 11,
+          "glyphDescent": 0
+        }
+      ]
+    },
+    "FNT_SOURCE_HAN_SANS_TWHK_BOLD_26": {
+      "height": 26,
+      "ascent": 20,
+      "internalLeading": 6,
+      "charInfo": [
+        {
+          "code": 48,
+          "char": "0",
+          "width": 11,
+          "glyphAscent": 14,
+          "glyphDescent": 0
+        },
+        {
+          "code": 49,
+          "char": "1",
+          "width": 11,
+          "glyphAscent": 14,
+          "glyphDescent": 0
+        }
+      ]
+    }
   },
   "devices": {
     "fr235": {
